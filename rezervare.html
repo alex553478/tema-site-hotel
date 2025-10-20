@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Del Mar</title>
+    <link rel="shortcut icon" type="x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="rezervare.css">
+</head>
+
+<body>
+
+    <nav class="nav-bar">
+        <div class="logo">
+            <a href="hpt.html">
+                <img src="imaginisite/sitehotelierlogo.png" width="200" height="150" alt="Logo Hotel Del Mar">
+            </a>
+        </div>
+        <ul class="selectie">
+            <li><a href="contact.html">Contact</a></li>
+            <li id="login-icon-li" style="display:none;">
+                <a id="user-icon-link" href="contulmeu.html" title="Conectat" aria-label="Conectat">
+                    <!-- Icon utilizator conectat -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.2" fill="none" />
+                        <path d="M4 20c0-3.2 3.6-5 8-5s8 1.8 8 5" stroke="currentColor" stroke-width="1.2"
+                            fill="none" />
+                        <circle cx="18" cy="6" r="3" fill="#28a745" />
+                    </svg>
+                </a>
+            </li>
+            <script>
+                (function () {
+                    const username = localStorage.getItem('username');
+                    const iconLi = document.getElementById('login-icon-li');
+                    const iconLink = document.getElementById('user-icon-link');
+                    if (!iconLi || !iconLink) return;
+                    if (username) {
+                        const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                        iconLi.style.display = 'inline-block';
+                        iconLink.title = 'Salut, ' + esc(username);
+                        iconLink.setAttribute('aria-label', 'Salut, ' + esc(username));
+                    } else {
+                        iconLi.style.display = 'none';
+                    }
+                })();
+            </script>
+            </li>
+            <script>
+                (function () {
+                    const contLi = document.querySelector('.selectie a[href="contulmeu.html"]')?.parentElement;
+                    if (!contLi) return;
+                    const username = localStorage.getItem('username');
+                    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    if (username) {
+                        contLi.innerHTML = '<a href="contulmeu.html">Salut, ' + esc(username) + '</a> <button id="logout-btn" type="button">Deconectare</button>';
+                        contLi.querySelector('#logout-btn').addEventListener('click', () => { localStorage.removeItem('username'); location.reload(); });
+                    } else {
+                        contLi.innerHTML = '<a href="login.html">Autentificare</a>';
+                    }
+                })();
+            </script>
+            <li><a href="contulmeu.html">Contul meu</a></li>
+        </ul>
+    </nav>
+    <section class="rezervare-container">
+        <h1>Formular Rezervare Cameră</h1>
+        <p>Completează toate câmpurile de mai jos pentru a finaliza rezervarea ta la <strong>Hotel Del Mar</strong>.</p>
+
+        <form id="rezervare-form" class="rezervare-form">
+            <div class="form-section">
+                <h2>Detalii personale</h2>
+
+                <label for="name">Nume complet:</label>
+                <input type="text" id="name" name="name" placeholder="Ex: Ion Popescu" required>
+
+                <label for="email">Adresă de email:</label>
+                <input type="email" id="email" name="email" placeholder="Ex: ion.popescu@gmail.com" required>
+
+                <label for="telefon">Număr de telefon:</label>
+                <input type="tel" id="telefon" name="telefon" placeholder="07xx xxx xxx" required
+                    pattern="^07[0-9]{8}$">
+
+                <label for="adresa">Adresă de domiciliu:</label>
+                <input type="text" id="adresa" name="adresa" placeholder="Strada, număr, localitate" required>
+
+                <label for="cnp">CNP:</label>
+                <input type="text" id="cnp" name="cnp" maxlength="13" minlength="13" placeholder="13 cifre" required>
+            </div>
+            <div class="form-section">
+                <h2>Informații plată</h2>
+
+                <label for="numberCard">Număr card:</label>
+                <input type="text" id="numberCard" name="numberCard" maxlength="16" minlength="16"
+                    placeholder="1234 5678 9012 3456" required>
+
+                <label for="dataExpirarii">Data expirării:</label>
+                <input type="month" id="dataExpirarii" name="dataExpirarii" required>
+
+                <label for="cvv">CVV:</label>
+                <input type="password" id="cvv" name="cvv" maxlength="3" minlength="3" placeholder="123" required>
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="btn-submit">Trimite rezervarea</button>
+                <button type="reset" class="btn-reset">Resetează</button>
+            </div>
+        </form>
+
+
+
+    </section>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Hotel Del Mar</p>
+            <nav class="footer-nav">
+                <a href="hpt.html">Acasă</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </footer>
+    <script>
+        const form = document.getElementById('rezervare-form');
+        const statusDiv = document.createElement('div');
+        statusDiv.classList.add('status');
+        form.insertAdjacentElement('afterend', statusDiv);
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                telefon: document.getElementById('telefon').value,
+                adresa: document.getElementById('adresa').value,
+                cnp: document.getElementById('cnp').value,
+                numberCard: document.getElementById('numberCard').value,
+                dataExpirarii: document.getElementById('dataExpirarii').value,
+                cvv: document.getElementById('cvv').value,
+                checkIn: document.getElementById('checkIn')?.value || "",
+                checkOut: document.getElementById('checkOut')?.value || ""
+            };
+
+            statusDiv.textContent = "⏳ Se procesează rezervarea...";
+            statusDiv.style.color = "gray";
+
+            try {
+                const response = await fetch('http://localhost:3000/rezervare', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    statusDiv.innerHTML = `✅ <strong>${result.mesaj}</strong><br><br>
+            📄 Număr ticket: <strong style="color:#004080">${result.ticketId}</strong>`;
+                    statusDiv.style.color = "green";
+                    form.reset();
+                } else {
+                    statusDiv.textContent = `⚠️ ${result.mesaj || "Eroare la procesare."}`;
+                    statusDiv.style.color = "orange";
+                }
+            } catch (error) {
+                console.error(error);
+                statusDiv.textContent = "❌ Eroare de conexiune cu serverul!";
+                statusDiv.style.color = "red";
+            }
+        });
+    </script>
+</body>
+
+</html>
+</body

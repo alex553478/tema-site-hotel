@@ -1,0 +1,156 @@
+/* Resetare și font */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Logo și imagini */
+img {
+  margin-left: 40px;
+}
+
+nav {
+  background-color: blue;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 26px;
+}
+
+nav .logo img {
+  height: 60px;
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+nav ul li a:hover {
+  color: orange;
+}
+.despre{
+    text-align: center;
+    font-size: 30px;
+    margin: 20px;
+    padding: 20px;
+    background-color: lightblue;
+    border-radius:15px;
+    border: 2px solid blue;
+    box-shadow: 5px 5px 10px grey;
+
+}
+
+
+/* sectiuni prezentare */
+.room-card{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin: 20px;
+    padding: 20px;
+    background-color: lightblue;
+    border-radius: 15px;
+    border: 2px solid blue;
+    box-shadow: 5px 5px 10px grey;
+
+}
+.rezervare {
+  width: 500px;
+  margin: 60px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.rezervare label {
+  display: block;
+  margin-top: 10px;
+  text-align: left;
+  font-weight: bold;
+  color: #333;
+}
+
+.rezervare input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.rezervare button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  background: royalblue;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.rezervare button:hover {
+  background: dodgerblue;
+  color: orange;
+}
+/* Footer */
+.site-footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+  font-size: 18px;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 1000;
+
+}
+
+.site-footer a {
+  color: orange;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 20px;
+  margin: 0 10px;
+
+
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+
+}
+.room-card img {
+  width: 700px;
+  height:500px;
+  border-radius: 15px;
+
+
+}
+
+

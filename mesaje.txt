@@ -1,0 +1,9 @@
+--- Mesaje primite prin formular ---
+
+
+  Nume: alexandru
+  Email: vasilecumaria28@gmail.com
+  Telefon: 0720917704
+  Sugestii: marian
+   Timp: 11.10.2025, 21:29:09
+  -------------------------

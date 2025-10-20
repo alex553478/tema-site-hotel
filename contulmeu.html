@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="contulmeu.css">
+  <title>Contul meu</title>
+</head>
+
+<body>
+  <nav class="nav-bar">
+    <div class="logo">
+      <a href="hpt.html">
+        <img src="imaginisite/sitehotelierlogo.png" width="200" height="150" alt="Logo site hotelier">
+      </a>
+    </div>
+    <ul class="selectie">
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contulmeu.html">Contul meu</a></li>
+    </ul>
+  </nav>
+
+  <section class="account-section">
+    <div class="form-container">
+      <h2>Acces Rezervare</h2>
+      <p>Introdu numărul de <strong>ticket</strong> primit la confirmarea rezervării pentru a accesa detaliile contului.
+      </p>
+
+      <form id="ticket-login-form">
+        <label for="ticketId">Număr Ticket:</label>
+        <input type="text" id="ticketId" name="ticketId" placeholder="Ex: DEL-20251020-4937" required>
+        <button type="submit">Verifică rezervarea</button>
+      </form>
+
+      <!-- Afișare detalii rezervare -->
+      <div id="rezervare-info"
+        style="display:none; margin-top:20px; padding:15px; border:2px solid green; border-radius:8px; background:#e8f9e8;">
+        <h3>Detalii rezervare</h3>
+        <p><strong>Nume:</strong> <span id="info-nume"></span></p>
+        <p><strong>Email:</strong> <span id="info-email"></span></p>
+        <p><strong>Telefon:</strong> <span id="info-telefon"></span></p>
+        <p><strong>Adresă:</strong> <span id="info-adresa"></span></p>
+        <p><strong>Data rezervării:</strong> <span id="info-data"></span></p>
+        <p><strong>Status:</strong> <span id="info-status" style="font-weight:bold; color:green;"></span></p>
+
+        <div style="margin-top:20px;">
+          <button id="cancel-btn"
+            style="background-color:orange; color:white; padding:10px 20px; border:none; border-radius:6px; cursor:pointer;">Anulează
+            rezervarea</button>
+          <button id="logout-btn"
+            style="background-color:darkred; color:white; padding:10px 20px; border:none; border-radius:6px; cursor:pointer;">Deconectare</button>
+        </div>
+      </div>
+
+      <p id="status-msg" style="text-align:center; font-weight:bold; margin-top:15px;"></p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p>&copy; 2025 Hotel Del Mar</p>
+      <nav class="footer-nav">
+        <a href="hpt.html">Acasă</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('ticket-login-form');
+    const rezervareInfo = document.getElementById('rezervare-info');
+    const statusMsg = document.getElementById('status-msg');
+    const logoutBtn = document.getElementById('logout-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+
+    // ================== LOGIN CU TICKET ==================
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const ticketId = document.getElementById('ticketId').value.trim();
+
+      statusMsg.textContent = "⏳ Se caută rezervarea...";
+      statusMsg.style.color = "gray";
+
+      try {
+        const response = await fetch(`http://localhost:3000/rezervare/${ticketId}`);
+        if (response.ok) {
+          const data = await response.json();
+
+          document.getElementById('info-nume').textContent = data.name;
+          document.getElementById('info-email').textContent = data.email;
+          document.getElementById('info-telefon').textContent = data.telefon;
+          document.getElementById('info-adresa').textContent = data.adresa;
+          document.getElementById('info-data').textContent = data.dataRezervare;
+          document.getElementById('info-status').textContent = data.status || 'booked';
+          document.getElementById('info-status').style.color =
+            data.status === 'canceled' ? 'red' : (data.status === 'completed' ? 'gray' : 'green');
+
+          rezervareInfo.style.display = 'block';
+          form.style.display = 'none';
+          statusMsg.textContent = '';
+          localStorage.setItem('ticketId', ticketId);
+        } else {
+          statusMsg.textContent = "❌ Ticket invalid sau rezervare inexistentă!";
+          statusMsg.style.color = "red";
+        }
+      } catch (error) {
+        console.error(error);
+        statusMsg.textContent = "⚠️ Eroare la conexiunea cu serverul!";
+        statusMsg.style.color = "orange";
+      }
+    });
+
+    // ================== ANULARE REZERVARE ==================
+    cancelBtn.addEventListener('click', async () => {
+      const ticketId = localStorage.getItem('ticketId');
+      if (!ticketId) return;
+
+      if (!confirm('Sigur dorești să anulezi această rezervare?')) return;
+
+      try {
+        const response = await fetch(`http://localhost:3000/rezervare/anuleaza/${ticketId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' }
+        });
+
+        const result = await response.json();
+        if (response.ok) {
+          alert(result.mesaj);
+          document.getElementById('info-status').textContent = 'canceled';
+          document.getElementById('info-status').style.color = 'red';
+        } else {
+          alert('Eroare la anulare: ' + (result.mesaj || 'necunoscută'));
+        }
+      } catch (error) {
+        console.error(error);
+        alert('❌ Eroare la conexiunea cu serverul!');
+      }
+    });
+
+    // ================== LOGOUT ==================
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('ticketId');
+      rezervareInfo.style.display = 'none';
+      form.style.display = 'block';
+      statusMsg.textContent = "Ai fost deconectat.";
+      statusMsg.style.color = "gray";
+    });
+
+    // ================== AUTO LOGIN ==================
+    window.addEventListener('load', async () => {
+      const savedTicket = localStorage.getItem('ticketId');
+      if (savedTicket) {
+        document.getElementById('ticketId').value = savedTicket;
+        form.dispatchEvent(new Event('submit'));
+      }
+    });
+  </script>
+</body>
+
+</html>

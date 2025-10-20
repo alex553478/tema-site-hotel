@@ -1,0 +1,244 @@
+/* ===============================
+   RESET + BAZĂ
+=============================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: linear-gradient(to bottom right, #eaf4ff, #ffffff);
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===============================
+   NAVIGARE
+=============================== */
+
+nav {
+  background-color: blue;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 26px;
+}
+
+nav .logo img {
+  height: 60px;
+  margin-right: 20px;
+}
+
+nav ul li a:hover {
+  color: orange;
+}
+/* ===============================
+   SECȚIUNEA DE FORMULAR
+=============================== */
+.rezervare-container {
+  max-width: 950px;
+  background: white;
+  margin: 40px auto;
+  padding: 40px 50px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.rezervare-container h1 {
+  text-align: center;
+  color: #003366;
+  margin-bottom: 15px;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+.rezervare-container p {
+  text-align: center;
+  color: #444;
+  margin-bottom: 40px;
+  font-size: 18px;
+}
+
+/* ===============================
+   FORMULAR
+=============================== */
+.rezervare-form {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.form-section {
+  background: #f8fbff;
+  border: 1px solid #cfdff0;
+  border-radius: 12px;
+  padding: 25px 30px;
+  box-shadow: inset 0 0 10px rgba(0, 64, 128, 0.05);
+}
+
+.form-section h2 {
+  color: #004080;
+  margin-bottom: 15px;
+  border-left: 5px solid #004080;
+  padding-left: 10px;
+  font-size: 22px;
+}
+
+/* ===============================
+   LABEL & INPUT
+=============================== */
+label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: 600;
+  color: #333;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #004080;
+  box-shadow: 0 0 8px rgba(0, 64, 128, 0.3);
+  outline: none;
+}
+
+::placeholder {
+  color: #888;
+}
+
+/* ===============================
+   BUTOANE
+=============================== */
+.form-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn-submit,
+.btn-reset {
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-submit {
+  background-color: #004080;
+  color: #fff;
+}
+
+.btn-submit:hover {
+  background-color: #0066cc;
+}
+
+.btn-reset {
+  background-color: #ccc;
+  color: #222;
+}
+
+.btn-reset:hover {
+  background-color: #aaa;
+}
+
+/* ===============================
+   STATUS (mesaj confirmare / eroare)
+=============================== */
+.status {
+  margin-top: 20px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* ===============================
+   FOOTER
+=============================== */
+.site-footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+  font-size: 18px;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 1000;
+
+}
+
+.site-footer a {
+  color: orange;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 20px;
+  margin: 0 10px;
+
+
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+=============================== */
+@media (max-width: 768px) {
+  .rezervare-container {
+    margin: 20px;
+    padding: 25px;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-section {
+    padding: 20px;
+  }
+
+  .btn-submit, .btn-reset {
+    width: 100%;
+  }
+}

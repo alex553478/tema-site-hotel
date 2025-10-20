@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Del Mar</title>
+    <link rel="shortcut icon" type="x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="camere.css">
+</head>
+
+<body>
+
+    <nav class="nav-bar">
+        <div class="logo">
+            <a href="hpt.html">
+                <img src="imaginisite/sitehotelierlogo.png" width="200" height="150" alt="Logo Hotel Del Mar">
+            </a>
+        </div>
+        <ul class="selectie">
+            <li><a href="contact.html">Contact</a></li>
+            <li id="login-icon-li" style="display:none;">
+                <a id="user-icon-link" href="contulmeu.html" title="Conectat" aria-label="Conectat">
+                    <!-- Icon utilizator conectat -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.2" fill="none" />
+                        <path d="M4 20c0-3.2 3.6-5 8-5s8 1.8 8 5" stroke="currentColor" stroke-width="1.2"
+                            fill="none" />
+                        <circle cx="18" cy="6" r="3" fill="#28a745" />
+                    </svg>
+                </a>
+            </li>
+            <script>
+                (function () {
+                    const username = localStorage.getItem('username');
+                    const iconLi = document.getElementById('login-icon-li');
+                    const iconLink = document.getElementById('user-icon-link');
+                    if (!iconLi || !iconLink) return;
+                    if (username) {
+                        const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                        iconLi.style.display = 'inline-block';
+                        iconLink.title = 'Salut, ' + esc(username);
+                        iconLink.setAttribute('aria-label', 'Salut, ' + esc(username));
+                    } else {
+                        iconLi.style.display = 'none';
+                    }
+                })();
+            </script>
+            </li>
+            <script>
+                (function () {
+                    const contLi = document.querySelector('.selectie a[href="contulmeu.html"]')?.parentElement;
+                    if (!contLi) return;
+                    const username = localStorage.getItem('username');
+                    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    if (username) {
+                        contLi.innerHTML = '<a href="contulmeu.html">Salut, ' + esc(username) + '</a> <button id="logout-btn" type="button">Deconectare</button>';
+                        contLi.querySelector('#logout-btn').addEventListener('click', () => { localStorage.removeItem('username'); location.reload(); });
+                    } else {
+                        contLi.innerHTML = '<a href="login.html">Autentificare</a>';
+                    }
+                })();
+            </script>
+            <li><a href="contulmeu.html">Contul meu</a></li>
+        </ul>
+    </nav>
+
+    <section class="despre" id="despre">
+        <h2>Despre noi</h2>
+        <p>
+            <strong>Hotelul Stei</strong> este alegerea perfectă pentru o vacanță de neuitat pe litoral.
+            Oferim camere moderne cu vedere la mare, piscină exterioară, restaurant cu preparate tradiționale
+            și internaționale, precum și servicii de 4 stele pentru confortul tău deplin.
+        </p>
+
+
+    </section>
+    <div class="room-card">
+        <img src="imaginisite/camera2.jpg" alt="camerabrasov">
+        <div class="room-info">
+            <h3>Camera Stei</h3>
+            <p>O cameră spațioasă, cu Wi-Fi gratuit și numeroase facilități moderne pentru un sejur relaxant.</p>
+            <p class="price">320 Lei per noapte</p>
+        </div>
+        <section class="rezervare" id="rezervare">
+            <h2>Rezervă o cameră</h2>
+            <form>
+                <label for="checkin">Check-in:</label>
+                <input type="date" id="checkin" name="checkin">
+
+                <label for="checkout">Check-out:</label>
+                <input type="date" id="checkout" name="checkout">
+
+                <label for="adulti">Adulți:</label>
+                <input type="number" id="adulti" name="adulti" min="1" value="2">
+
+                <label for="copii">Copii:</label>
+                <input type="number" id="copii" name="copii" min="0" value="0">
+
+                <label for="camera">Număr camere:</label>
+                <input type="number" id="camera" name="camera" min="1" value="1">
+
+                <button type="button" id="verifica-btn">Verifică disponibilitatea</button>
+
+                <!-- 🟩 aici e zona unde apare mesajul -->
+                <div id="status-perioada" style="margin-top:10px; font-weight:bold;"></div>
+
+                <!-- schimbat tipul pe "button" pentru a nu trimite formularul -->
+                <button type="button" onclick="window.location.href='rezervare.html'" class="rezervare-btn">
+                    Rezervă acum
+                </button>
+            </form>
+        </section>
+    </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Hotel Del Mar</p>
+            <nav class="footer-nav">
+                <a href="hpt.html">Acasă</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnVerifica = document.getElementById('verifica-btn');
+            const status = document.getElementById('status-perioada');
+
+            btnVerifica.addEventListener('click', async () => {
+                const checkIn = document.getElementById('checkin').value;
+                const checkOut = document.getElementById('checkout').value;
+
+                // validare simplă
+                if (!checkIn || !checkOut) {
+                    status.textContent = '⚠️ Te rugăm să alegi datele de check-in și check-out.';
+                    status.style.color = 'orange';
+                    return;
+                }
+
+                status.textContent = '⏳ Se verifică disponibilitatea...';
+                status.style.color = 'black';
+
+                try {
+                    const response = await fetch('http://localhost:3000/disponibilitate', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ checkIn, checkOut })
+                    });
+
+                    if (!response.ok) throw new Error('Eroare de răspuns de la server');
+                    const data = await response.json();
+
+                    if (data.disponibil) {
+                        status.textContent = '✅ ' + data.mesaj;
+                        status.style.color = 'green';
+                    } else {
+                        status.textContent = '❌ ' + data.mesaj;
+                        status.style.color = 'red';
+                    }
+                } catch (err) {
+                    console.error('Eroare la conexiune:', err);
+                    status.textContent = '⚠️ Eroare la conexiune cu serverul.';
+                    status.style.color = 'orange';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

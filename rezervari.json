@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Marian",
+    "email": "alexmarian@gmail.com",
+    "telefon": "0720917744",
+    "adresa": "str zimbrului nr 3 CamPINA",
+    "cnp": "1980919295698",
+    "numberCard": "4532 8769 1023 4",
+    "dataExpirarii": "2025-04",
+    "cvv": "432",
+    "checkIn": "",
+    "checkOut": "",
+    "ticketId": "DEL-20251020-3203",
+    "dataRezervare": "20.10.2025, 20:41:04",
+    "status": "canceled",
+    "mesaj": "Plata a fost efectuată, urmează pașii de returnare a banilor."
+  }
+]

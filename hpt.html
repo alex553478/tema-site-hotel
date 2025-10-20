@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTP</title>
+    <link rel="shortcut icon" type="x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="hpt.css">
+</head>
+
+<body>
+
+    <nav class="nav-bar">
+        <div class="logo">
+            <a href="hpt.html">
+                <img src="imaginisite/sitehotelierlogo.png" width="200" height="150" alt="Logo-site-hotelier">
+            </a>
+        </div>
+        <ul class="selectie">
+            <li><a href="contact.html">Contact</a></li>
+            <li id="login-icon-li" style="display:none;">
+                <a id="user-icon-link" href="contulmeu.html" title="Conectat" aria-label="Conectat">
+                    <!-- inline user SVG with green dot -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                        <path d="M4 20c0-3.2 3.6-5 8-5s8 1.8 8 5" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                        <circle cx="18" cy="6" r="3" fill="#28a745"/>
+                    </svg>
+                </a>
+            </li>
+            <script>
+            (function(){
+                const username = localStorage.getItem('username');
+                const iconLi = document.getElementById('login-icon-li');
+                const iconLink = document.getElementById('user-icon-link');
+                if(!iconLi || !iconLink) return;
+                if(username){
+                    const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+                    iconLi.style.display = 'inline-block';
+                    iconLink.title = 'Salut, ' + esc(username);
+                    iconLink.setAttribute('aria-label', 'Salut, ' + esc(username));
+                } else {
+                    iconLi.style.display = 'none';
+                }
+            })();
+            </script></li>
+            <script>
+            (function(){
+                const contLi = document.querySelector('.selectie a[href="contulmeu.html"]')?.parentElement;
+                if(!contLi) return;
+                const username = localStorage.getItem('username');
+                const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+                if(username){
+                    contLi.innerHTML = '<a href="contulmeu.html">Salut, '+esc(username)+'</a> <button id="logout-btn" type="button">Deconectare</button>';
+                    contLi.querySelector('#logout-btn').addEventListener('click', ()=>{ localStorage.removeItem('username'); location.reload(); });
+                } else {
+                    contLi.innerHTML = '<a href="login.html">Autentificare</a>';
+                }
+            })();
+            </script>
+            <li><a href="contulmeu.html">Contul meu</a></li>
+        </ul>
+    </nav>
+
+    <section class="prezentare-litoral">
+        <h1>Cazare Litoral</h1>
+        <p>Oferte de cazare pe litoralul românesc</p>
+
+        <div class="galerie">
+            <div class="imagine">
+                <a href="delmar.html" class="hotel-link">
+                    <img src="imaginisite/DEL Mar.jpeg" alt="Hotel Del Mar-cazare pe litoral">
+                </a>
+                <p class="text-poza">Hotel Del Mar</p>
+            </div>
+            <div class="imagine">
+                <a href="hotelolimpic.html" class="hotel-link">
+                    <img src="imaginisite/OLIMPIC.jpeg" alt="Hotel Olimpic-cazare la mare">
+                </a>
+                <p class="text-poza">Hotel Olimpic</p>
+            </div>
+            <div class="imagine">
+                <a href="saraboutique.html" class="hotel-link">
+                    <img src="imaginisite/SARA BOUTIQUE.jpeg" alt="Sara Boutique-cazare confortabilă pe litoral">
+                </a>
+                <p class="text-poza">Sara Boutique</p>
+            </div>
+        </div>
+    </section>
+    <section class="prezentare-delta">
+        <h1>Delta Dunării</h1>
+        <p>Oferte de cazare pentru Delta Dunării</p>
+        <div class="peisaje">
+            <div class="imagine">
+                <a href="laguna-balteni.html" class="hotel-link">
+                    <img src="imaginisite/Laguna balteni.webp" alt="Laguna Balteni-cazare în Delta Dunării">
+                </a>
+                <p class="text-poza">Laguna Balteni</p>
+            </div>
+            <div class="imagine">
+                <a href="welsbestepe.html" class="hotel-link">
+                    <img src="imaginisite/WELS BESTEPE.webp" alt="WELS Bestepe-hotel Delta Dunării">
+                </a>
+                <p class="text-poza">WELS Bestepe</p>
+            </div>
+            <div class="imagine">
+                <a href="sunrise.html" class="hotel-link">
+                    <img src="imaginisite/SUNRISE CRISAN.webp" alt="SunriseCrisan-cazare în inima Deltei">
+                </a>
+                <p class="text-poza">Sunrise Crisan</p>
+            </div>
+        </div>
+    </section>
+    <section class="prezentare-brasov">
+        <h1>Brașov</h1>
+        <p>Oferte de cazare pentru Brașov</p>
+        <div class="peisaje">
+            <div class="imagine">
+
+                <a href="brasov.html" class="hotel-link">
+                    <img src="imaginisite/HOTEL BRASOV1.webp" alt="HotelBrașov-cazare centrală">
+                </a>
+                <p class="text-poza">Hotel Brașov</p>
+            </div>
+            <div class="imagine">
+                <a href="hotelbrasov1.html" class="hotel-link">
+                    <img src="imaginisite/HOTEL BRASOV2.jpg" alt="Hotel Stei-cazare Brașov">
+                </a>
+                <p class="text-poza">Hotel Stei</p>
+            </div>
+            <div class="imagine">
+                <a href="hotelbrasov2.html" class="hotel-link">
+                    <img src="imaginisite/HOTEL BRASOV 3.jpg" alt="Hotel Kalinderu-cazare la munte">
+                </a>
+                <p class="text-poza">Hotel Kalinderu</p>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Hoteluri pentru toți</p>
+            <nav class="footer-nav">
+                <a href="hpt.html">Acasă</a>
+
+                <a href="contactpublic/contact.html">Contact</a>
+            </nav>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const hotelLinks = document.querySelectorAll('.hotel-link');
+
+            hotelLinks.forEach(link => {
+                link.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    const url = this.getAttribute('href');
+                    window.location.href = url;
+                });
+            });
+        });
+    </script>
+    </footer>
+</body>
+
+</html>
