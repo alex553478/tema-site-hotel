@@ -14,5 +14,35 @@
     "dataRezervare": "20.10.2025, 20:41:04",
     "status": "canceled",
     "mesaj": "Plata a fost efectuată, urmează pașii de returnare a banilor."
+  },
+  {
+    "name": "Marian",
+    "email": "alexmarian@gmail.com",
+    "telefon": "0720917744",
+    "adresa": "buucrestu",
+    "cnp": "1980919295698",
+    "numberCard": "4532 8769 1023 4",
+    "dataExpirarii": "2025-07",
+    "cvv": "435",
+    "checkIn": "",
+    "checkOut": "",
+    "ticketId": "DEL-20251025-4705",
+    "status": "booked",
+    "dataRezervare": "25.10.2025, 12:56:00"
+  },
+  {
+    "name": "alexandru",
+    "email": "vasilecumaria28@gmail.com",
+    "telefon": "0720917704",
+    "adresa": "buucrestu",
+    "cnp": "1980919295698",
+    "numberCard": "4532 8769 1023 4",
+    "dataExpirarii": "2025-07",
+    "cvv": "560",
+    "checkIn": "",
+    "checkOut": "",
+    "ticketId": "DEL-20251025-9441",
+    "status": "booked",
+    "dataRezervare": "25.10.2025, 12:59:33"
   }
 ]

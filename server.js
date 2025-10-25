@@ -1,3 +1,6 @@
+// ===========================================================
+// ✅ SERVER UNIFICAT - Hotel Del Mar (Express + Email + Ticket + Disponibilitate + Auto Status)
+// ===========================================================
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -14,7 +17,7 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(express.static(__dirname));
+app.use(express.static(__dirname)); // Servește frontendul din directorul curent
 
 // ================================
 // Fișiere principale
@@ -24,6 +27,7 @@ const mesajPath = path.join(__dirname, 'mesaje.txt');
 const rezervarePath = path.join(__dirname, 'rezervari.json');
 
 // Asigură existența fișierelor
+if (!fs.existsSync(userFile)) fs.writeFileSync(userFile, '', 'utf8');
 if (!fs.existsSync(mesajPath)) fs.writeFileSync(mesajPath, '--- Mesaje primite ---\n\n', 'utf8');
 if (!fs.existsSync(rezervarePath)) fs.writeFileSync(rezervarePath, '[]', 'utf8');
 
@@ -33,8 +37,8 @@ if (!fs.existsSync(rezervarePath)) fs.writeFileSync(rezervarePath, '[]', 'utf8')
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: 'adresa.ta@gmail.com',       // <-- înlocuiește cu adresa ta Gmail
-    pass: 'parola_sau_app_password'    // <-- vezi Google App Passwords
+    user: 'adresa.ta@gmail.com',       // ← înlocuiește cu adresa ta Gmail
+    pass: 'parola_sau_app_password'    // ← vezi Google App Passwords
   }
 });
 
@@ -125,11 +129,37 @@ Timp: ${new Date().toLocaleString('ro-RO')}
 });
 
 // ================================
+// VERIFICARE DISPONIBILITATE (simulare 5 camere)
+// ================================
+app.post('/disponibilitate', (req, res) => {
+  const { checkIn, checkOut } = req.body;
+  if (!checkIn || !checkOut)
+    return res.status(400).json({ disponibil: false, mesaj: 'Date invalide.' });
+
+  const rezervari = JSON.parse(fs.readFileSync(rezervarePath, 'utf8'));
+  const dataIn = new Date(checkIn);
+  const dataOut = new Date(checkOut);
+  const MAX_CAMERE = 5;
+
+  const ocupate = rezervari.filter(r => {
+    if (!r.checkIn || !r.checkOut || r.status !== 'booked') return false;
+    const rezIn = new Date(r.checkIn);
+    const rezOut = new Date(r.checkOut);
+    return (dataIn <= rezOut && dataOut >= rezIn);
+  }).length;
+
+  if (ocupate < MAX_CAMERE)
+    res.json({ disponibil: true, mesaj: 'Există camere disponibile în perioada aleasă!' });
+  else
+    res.json({ disponibil: false, mesaj: 'Toate camerele sunt ocupate în perioada selectată.' });
+});
+
+// ================================
 // REZERVARE
 // ================================
 app.post('/rezervare', (req, res) => {
   const rezervare = req.body;
-  const { name, email, telefon, adresa, cnp, numberCard, dataExpirarii, cvv } = rezervare;
+  const { name, email, telefon, adresa, cnp, numberCard, dataExpirarii, cvv, checkIn, checkOut } = rezervare;
 
   if (!name || !email || !telefon || !adresa || !cnp || !numberCard || !dataExpirarii || !cvv)
     return res.status(400).send('Toate câmpurile sunt obligatorii!');
@@ -149,7 +179,7 @@ app.post('/rezervare', (req, res) => {
   trimiteEmail(
     email,
     `Confirmare rezervare ${ticketId}`,
-    `Bună, ${name}!\n\nRezervarea dvs. la Hotel Del Mar a fost confirmată.\nNumăr ticket: ${ticketId}\n\nVă așteptăm cu drag!`
+    `Bună, ${name}!\n\nRezervarea dvs. la Hotel Del Mar a fost confirmată.\nNumăr ticket: ${ticketId}\nPerioada: ${checkIn || '-'} - ${checkOut || '-'}\n\nVă așteptăm cu drag!`
   );
 
   res.json({ succes: true, mesaj: 'Rezervare confirmată și email trimis.', ticketId });
@@ -176,7 +206,7 @@ app.put('/rezervare/anuleaza/:ticketId', (req, res) => {
   if (!rezervare) return res.status(404).send('Rezervare inexistentă!');
 
   rezervare.status = 'canceled';
-  rezervare.mesaj = 'Plata a fost efectuată, urmează pașii de returnare a banilor.';
+  rezervare.mesaj = 'Plata a fost efectuată, urmează returnarea banilor.';
 
   fs.writeFileSync(rezervarePath, JSON.stringify(rezervari, null, 2));
   console.log(`🚫 Rezervarea ${ticketId} a fost anulată.`);
@@ -230,5 +260,5 @@ setInterval(actualizeazaRezervariVehi, 1000 * 60 * 60 * 2);
 // ================================
 app.listen(PORT, () => {
   console.log(`🚀 Serverul rulează la: http://localhost:${PORT}`);
-  actualizeazaRezervariVehi(); // rulează o dată la pornire
+  actualizeazaRezervariVehi();
 });
